@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>天津滨海圣光皇冠假日酒店 · 网评运营看板</title>
+<style>
+  :root { --blue:#1F6FC5; --dark:#1F4E79; --green:#2E7D32; --red:#C0392B; --amber:#E08A00;
+          --gray:#6b7280; --bg:#f3f5f9; --card:#fff; --border:#e3e8ef; --ok:#e8f5e9; --bad:#fdecea; --warn:#fff8e1; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:"Microsoft YaHei","微软雅黑",sans-serif; background:var(--bg); color:#1f2937; padding:16px; }
+  .wrap { max-width:1360px; margin:0 auto; }
+  header { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; padding:16px 20px;
+    background:linear-gradient(135deg,#1F4E79,#1F6FC5); color:#fff; border-radius:12px; margin-bottom:14px; }
+  header h1 { font-size:21px; }
+  header .meta { font-size:12.5px; opacity:.92; margin-top:3px; }
+  .phase-badge { background:rgba(255,255,255,.18); padding:4px 12px; border-radius:999px; font-size:13px; white-space:nowrap; }
+  nav { display:flex; gap:6px; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:6px;
+    margin-bottom:14px; flex-wrap:wrap; }
+  nav button { flex:1; min-width:110px; border:0; background:transparent; padding:10px 12px; border-radius:8px;
+    font-size:14.5px; font-family:inherit; color:var(--gray); cursor:pointer; }
+  nav button.on { background:var(--dark); color:#fff; font-weight:600; }
+  .qbtn { border:1px solid var(--border); background:#f0f4fa; color:var(--dark); padding:6px 18px; border-radius:999px;
+    font-size:13.5px; font-family:inherit; cursor:pointer; }
+  .qbtn.on { background:var(--blue); color:#fff; border-color:var(--blue); font-weight:600; }
+  .grid { display:grid; gap:14px; }
+  .g2 { grid-template-columns:1.25fr .75fr; }
+  .g3 { grid-template-columns:repeat(3,1fr); }
+  @media (max-width:980px){ .g2,.g3 { grid-template-columns:1fr 1fr; } }
+  @media (max-width:640px){ .g2,.g3 { grid-template-columns:1fr; } }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 18px;
+    box-shadow:0 1px 3px rgba(16,24,40,.05); margin-bottom:14px; }
+  .card h2 { font-size:15px; color:var(--dark); margin-bottom:12px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .card h2::before { content:""; width:5px; height:16px; background:var(--blue); border-radius:2px; }
+  .card h2 .sp { margin-left:auto; font-size:12.5px; color:var(--gray); font-weight:400; }
+  .big-score { display:flex; align-items:center; gap:22px; flex-wrap:wrap; }
+  .big-score .num { font-size:52px; font-weight:700; color:var(--dark); line-height:1; }
+  .sub { font-size:13px; color:var(--gray); }
+  .chip { padding:5px 12px; border-radius:999px; font-size:12.5px; font-weight:600; }
+  .c-ok { background:var(--ok); color:var(--green); border:1px solid #b7dfb9; }
+  .c-bad { background:var(--bad); color:var(--red); border:1px solid #f3c1bc; }
+  .c-warn { background:var(--warn); color:#8a6d00; border:1px solid #ead99b; }
+  .bar { height:12px; background:#e9edf3; border-radius:999px; overflow:hidden; margin:6px 0 8px; }
+  .bar > div { height:100%; border-radius:999px; }
+  .bar-label { display:flex; justify-content:space-between; font-size:12px; color:var(--gray); }
+  .dim-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+  @media (max-width:980px){ .dim-grid { grid-template-columns:1fr 1fr; } }
+  .dim { border:1px solid var(--border); border-radius:10px; padding:12px; text-align:center; background:#fafbfd; }
+  .dim .name { font-size:14px; font-weight:600; }
+  .dim .val { font-size:28px; font-weight:700; color:var(--dark); margin:4px 0; }
+  .dim .tgt { font-size:12px; color:var(--gray); }
+  .dim.ok { background:var(--ok); border-color:#b7dfb9; }
+  .dim.bad { background:var(--bad); border-color:#f3c1bc; }
+  table { width:100%; border-collapse:collapse; font-size:12.5px; }
+  th, td { padding:7px 8px; text-align:center; border-bottom:1px solid var(--border); }
+  th { background:#f0f4fa; color:var(--dark); }
+  td.l, th.l { text-align:left; }
+  .kpi { display:flex; align-items:center; justify-content:space-between; padding:8px 4px;
+    border-bottom:1px dashed var(--border); font-size:13px; }
+  .kpi:last-child { border-bottom:none; }
+  .dept-row { padding:9px 0; border-bottom:1px dashed var(--border); }
+  .dept-row:last-child { border-bottom:none; }
+  .dept-head { display:flex; justify-content:space-between; font-size:13px; margin-bottom:4px; flex-wrap:wrap; }
+  .alert { display:flex; gap:10px; align-items:center; padding:9px 12px; border-radius:8px; margin-bottom:8px; font-size:13px; flex-wrap:wrap; }
+  .alert.差评 { background:var(--bad); border:1px solid #f3c1bc; }
+  .alert.未回复 { background:var(--warn); border:1px solid #ead99b; }
+  .alert .tag { font-weight:700; white-space:nowrap; }
+  .step-track { display:flex; align-items:center; margin:14px 0 6px; }
+  .step { flex:1; text-align:center; }
+  .step .dot { width:26px; height:26px; border-radius:50%; margin:0 auto 6px; background:#e9edf3;
+    border:3px solid #fff; box-shadow:0 0 0 2px var(--border); line-height:20px; font-size:12px; color:var(--gray); }
+  .step.done .dot { background:var(--green); color:#fff; box-shadow:0 0 0 2px var(--green); }
+  .step.cur .dot { background:var(--blue); color:#fff; box-shadow:0 0 0 2px var(--blue); }
+  .step .tgt { font-size:13px; font-weight:700; color:var(--dark); }
+  .step .lbl { font-size:11.5px; color:var(--gray); }
+  .qgrid4 { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:6px; }
+  .qcell { border-radius:8px; padding:8px 6px; text-align:center; font-size:12px; border:1px solid var(--border); background:#fafbfd; }
+  .qcell.g { background:var(--ok); border-color:#b7dfb9; }
+  .qcell.r { background:var(--bad); border-color:#f3c1bc; }
+  .qcell.b { background:#e3f2fd; border-color:#90caf9; }
+  .qcell.n { background:#f3f4f6; }
+  .qcell .t { font-weight:700; color:var(--dark); }
+  .qcell .v { font-size:11.5px; color:var(--gray); }
+  .mgrid { display:grid; grid-template-columns:repeat(6,1fr); gap:6px; }
+  .mcell { border-radius:8px; padding:6px 4px; text-align:center; font-size:11.5px; border:1px solid var(--border); background:#fafbfd; }
+  .mcell.g { background:var(--ok); border-color:#b7dfb9; }
+  .mcell.r { background:var(--bad); border-color:#f3c1bc; }
+  .mcell.b { background:#e3f2fd; border-color:#90caf9; }
+  .mcell.n { background:#f3f4f6; }
+  .rewards-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+  @media (max-width:980px){ .rewards-grid { grid-template-columns:1fr; } }
+  .reward { border:1px solid var(--border); border-radius:10px; padding:13px; background:#fafbfd; }
+  .reward .t { font-size:12.5px; color:var(--gray); }
+  .reward .v { font-size:24px; font-weight:700; color:var(--dark); margin:4px 0; }
+  .reward .s { font-size:11.5px; color:var(--gray); line-height:1.6; }
+  .rule-box { border:1px solid var(--border); border-left:4px solid var(--blue); border-radius:8px;
+    padding:10px 14px; margin-bottom:10px; font-size:13px; line-height:1.8; background:#fafbfd; }
+  .rule-box.red { border-left-color:var(--red); }
+  .rule-box.green { border-left-color:var(--green); }
+  .rule-box.amber { border-left-color:var(--amber); }
+  .rule-box b.t { color:var(--dark); font-size:14px; }
+  footer { margin-top:14px; font-size:12px; color:var(--gray); text-align:center; line-height:1.8; }
+  .hidden { display:none; }
+  .muted { color:var(--gray); font-size:12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1><span id="hotelName">网评运营看板</span></h1>
+      <div class="meta">数据日期：<span id="asOf"></span> ｜ 携程 eBooking 官方后台（只读）+ 奖惩台账 ｜ 每周一 09:00 自动更新</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+      <span class="phase-badge" id="phase"></span>
+      <div style="display:flex;gap:6px">
+        <button class="qbtn" id="sw-gh" onclick="switchHotel('gh')">滨海圣光皇冠假日</button>
+        <button class="qbtn" id="sw-bs" onclick="switchHotel('bs')">天津空港宾宿</button>
+      </div>
+    </div>
+  </header>
+
+  <nav>
+    <button data-tab="overview" class="on">总览</button>
+    <button data-tab="quarter">季度</button>
+    <button data-tab="annual">年累计</button>
+    <button data-tab="ledger">明细台账</button>
+    <button data-tab="rules">奖惩规则</button>
+  </nav>
+
+  <!-- ================= 总览 ================= -->
+  <div id="tab-overview">
+    <div class="grid g2">
+      <div class="card">
+        <h2>携程官方评分 ｜ 当季目标 <span id="qT1"></span></h2>
+        <div class="big-score">
+          <div class="num" id="totalScore"></div>
+          <div>
+            <div class="sub">页面显示分 <b id="disp"></b> ｜ 当季目标 <b id="qT2"></b>（截止 <span id="qDeadline"></span>）</div>
+            <div style="margin-top:8px" id="chipQuarter"></div>
+          </div>
+        </div>
+        <div class="bar" style="margin-top:12px"><div id="quarterBar"></div></div>
+        <div class="bar-label"><span>基线 <span id="tBaseLbl">—</span></span><span>当季目标 <span id="qT3"></span></span></div>
+        <div class="step-track" id="steps"></div>
+        <div class="muted" style="margin:10px 0 4px">季度达成总览（季末官方分 ≥ 目标=绿 ｜ 未达成=红 ｜ 进行中=蓝 ｜ 未开始=灰）</div>
+        <div class="qgrid4" id="qAch"></div>
+      </div>
+      <div class="card">
+        <h2>四维分 · 当前实时 + 季度视图</h2>
+        <div class="dim-grid" id="dimsNow"></div>
+        <div class="muted" style="margin:8px 0 4px">季度视图（达标绿 / 未达标红 / 进行中蓝 / 未开始灰）</div>
+        <div id="dimQuarterTable"></div>
+      </div>
+    </div>
+
+    <div class="grid g2">
+      <div class="card">
+        <h2>部门月度任务完成率（12 个月 · 好评/达标表扬，完成绿/未完成红）<span class="sp">首要归属制，一条好评只计一个部门</span></h2>
+        <div id="deptNow" style="margin-bottom:10px"></div>
+        <div id="deptMonthly"></div>
+      </div>
+      <div class="card">
+        <h2>酒店级月度指标（V1 口径）</h2>
+        <div id="kpis"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>奖励概览</h2>
+      <div class="rewards-grid">
+        <div class="reward"><div class="t">月度部门表扬奖（本月实时 + 12 个月）</div>
+          <div class="v" id="rMonthNow" style="font-size:18px"></div>
+          <div class="mgrid" id="rMonthly12" style="margin:6px 0"></div>
+          <div class="s">独立列支 · 不设上限 ｜ 达标口径：当月去重好评 ≥ 任务总量</div></div>
+        <div class="reward"><div class="t">团队季度奖 <span id="rQB1">—</span> 元（4 个季度）</div>
+          <div class="qgrid4" id="rQuarterly4" style="margin:6px 0"></div>
+          <div class="s" id="rQuarterS"></div></div>
+        <div class="reward"><div class="t">年度额外奖 <span id="rAB1">—</span> 元（全额按部门全年好评占比）</div>
+          <div class="v"><span id="rAB2">—</span> 元</div><div class="s" id="rAnnual"></div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>预警与待办</h2>
+      <div id="alerts"></div>
+    </div>
+  </div>
+
+  <!-- ================= 季度 ================= -->
+  <div id="tab-quarter" class="hidden">
+    <div class="card">
+      <h2>季度切换 <span class="sp">切换后可查看各季度的目标、计分卡与分配</span></h2>
+      <div style="font-size:16px;font-weight:700;color:var(--dark);margin-bottom:8px" id="qNowLabel"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap" id="qBtns"></div>
+      <p class="muted" style="margin-top:8px" id="qNote"></p>
+    </div>
+    <div class="grid g2">
+      <div class="card">
+        <h2 id="qDimTitle">季度维度目标（四维均值=总分目标）</h2>
+        <div id="qDimTable"></div>
+      </div>
+      <div class="card">
+        <h2>该季团队奖分配（<span id="rQB2">—</span> 元 · 按部门好评占比）</h2>
+        <div id="qAlloc"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>该季部门计分卡（100 分 = 好评任务40 + 差评控制40 + 维度目标20）</h2>
+      <div id="qScorecard"></div>
+    </div>
+    <div class="card">
+      <h2>该季差评清单</h2>
+      <div id="qNegs"></div>
+    </div>
+  </div>
+
+  <!-- ================= 年累计 ================= -->
+  <div id="tab-annual" class="hidden">
+    <div class="card">
+      <h2>年度额外奖励（<span id="rAB3">—</span> 元）<span class="sp">条件：2027-12-31 官方真实分 &gt; <span id="aT2">—</span>（严格大于），全额按部门全年好评占比分配</span></h2>
+      <div class="big-score">
+        <div class="num"><span id="rAB4">—</span></div>
+        <div>
+          <div class="sub">当前官方真实分 <b id="aTotal"></b> ｜ 目标 4.75</div>
+          <div style="margin-top:8px" id="chipAnnual"></div>
+        </div>
+      </div>
+      <div id="aAlloc" style="margin-top:12px"></div>
+    </div>
+    <div class="grid g2">
+      <div class="card">
+        <h2>年度差评累计</h2>
+        <div id="aNegs"></div>
+      </div>
+      <div class="card">
+        <h2>扣假/扣款年度累计（不设上限）</h2>
+        <div id="aDeduct"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 明细台账 ================= -->
+  <div id="tab-ledger" class="hidden">
+    <div class="card">
+      <h2>② 部门表扬台账（达标 50 元 / 4.5分以上 20 元 · 多部门平均）</h2>
+      <div id="lgPraise"></div>
+    </div>
+    <div class="card">
+      <h2>③ 部门好评转化登记表（24h 内登记 · 匹配后发个人）</h2>
+      <div id="lgConv"></div>
+    </div>
+    <div class="card">
+      <h2>④ 差评台账（24h 回复 · 48h 调查 · 连带处罚 · 无绩效扣款）</h2>
+      <div id="lgNeg"></div>
+    </div>
+    <div class="card">
+      <h2>⑤ 扣假/扣款年度跟踪</h2>
+      <div id="lgDeduct"></div>
+    </div>
+  </div>
+
+  <!-- ================= 奖惩规则 ================= -->
+  <div id="tab-rules" class="hidden">
+    <div class="card">
+      <h2>奖励标准</h2>
+      <div class="rule-box green">
+        <b class="t">部门表扬奖（两档，独立列支 · 不设月度上限）：</b><br>
+        达标档 50 元/条：五星 + 文字≥50字 + 实拍图≥3张 + 表扬部门（不点名个人）；<br>
+        普通好评档 20 元/条：未完全达标、但总分≥4.5（低于 4.5 不计发）；<br>
+        一条点评表扬多个部门按对应档位金额平均分配；同一客人多条好评、重复点评不重复计发；恶意刷评、虚假点评取消奖励并追责。<br>
+        发至部门后：员工 24 小时内登记（房号+服务亮点）→ 月度匹配（日期±2天+房号/场景一致）→ 匹配成功发登记员工（多人平均），未匹配进部门奖励基金。
+      </div>
+      <div class="rule-box green">
+        <b class="t">其他奖励：</b>差评拦截奖 50 元/次（上限 3 次/月·人）｜ 季度服务之星 200 元/季（4 人）｜
+        团队季度奖 <span id="rQB3">—</span> 元：官方真实分 ＞ 当季目标 + 当季差评≤3 条 + 好评率季均≥<span id="rGl">—</span>%，按部门当季好评占比分配（计分卡≥80 才有资格）｜
+        年度额外奖 <span id="rAB5">—</span> 元：2027-12-31 官方真实分 &gt;<span id="rAt2">—</span>，全额按部门全年好评占比分配。
+      </div>
+      <div class="rule-box">
+        <b class="t">任务与归属：</b><span id="rTasks">—</span>（月度好评/达标表扬）。
+        一条好评只计一个部门（首要归属制）：按第一个出现的明确部门表扬句归属；无表扬句按部门关键词首现顺序；无法归属不计部门任务。
+        全店去重好评 &lt;<span id="rDedup1">—</span> 条时，各部门好评任务分 × 校正系数（=全店去重好评÷<span id="rDedup2">—</span>，封顶1）。
+      </div>
+      <div class="rule-box">
+        <b class="t">计分卡（100分，全部官方数据）：</b>好评任务 40 分 = [30×达标表扬完成率 + 10×好评量完成率]×校正系数；
+        差评控制 40 分 = 0条40 / 1条20 / ≥2条0（设施维差评×1.2）；维度目标 20 分 = 20×(季末官方维度分−基线)÷(当季目标−基线)，封顶20，实际≥目标直接20分。
+        资格线：总分≥80 有团队奖分配资格；<80 当季无奖；≥90 优先评服务之星。
+      </div>
+    </div>
+    <div class="card">
+      <h2>处罚标准（无绩效扣款 · 扣假/扣款不设上限）</h2>
+      <div class="rule-box red">
+        <b class="t">分级处罚表（48 小时内判定）：</b><br>
+        服务态度类：首次扣假2天+书面警告+服务培训 ｜ 二次扣假4天+通报+取消评优 ｜ 三次扣假6天+调岗/转夜班+评优一票否决<br>
+        服务响应失误类：1天 ｜ 2天 ｜ 3天+通报<br>
+        设施/卫生责任类：责任人1天+整改 ｜ 2天+班组通报 ｜ 4天+主管问责/调岗<br>
+        价格/会员类：警告+整改 ｜ 1天 ｜ 2天+通报<br>
+        未回复差评：0.5天 ｜ 1天 ｜ 2天<br>
+        涉及服务该客人的其他人员（连带）：每人扣假0.5天 ｜ 0.5天+书面提醒 ｜ 1天+通报<br>
+        无法确定具体责任员工：部门负责人承担 1天 ｜ 2天 ｜ 4天<br>
+        月度差评>1（部门负责人连带）：1天+计分卡差评项清零 ｜ 2天+当季团队奖取消 ｜ 年度重估+约谈<br>
+        虚假点评/奖惩欺诈：取消当月奖励+2天+警告 ｜ 4天+通报+取消评优 ｜ 记过处理
+      </div>
+      <div class="rule-box red">
+        <b class="t">差评处理六步：</b>①每日监测 ②24小时内官方回复 ③48小时内调取全程服务记录调查（入住/清扫/送餐/维修/班车/监控/录音，涉及人员全部纳入）
+        ④责任认定与处罚 ⑤7天内整改并回访客人 ⑥3个工作日申诉（人事+总经理5日裁决，裁决前暂缓执行）。
+      </div>
+      <div class="rule-box red">
+        <b class="t">扣假办法：</b>先扣补休→福利年假→法定年假；1天=8小时，最小0.5天；次月排班执行并书面通知；实习生无补休/年假的按当日补贴等额扣减。
+        外包/零工扣单日收入（合同日费率或近3个月平均日报酬），单月≤当月报酬20%，月结后不低于当地最低工资，本人签认。
+      </div>
+      <div class="rule-box amber">
+        <b class="t">其他约束手段：</b>晋升/调薪冻结6个月 · 班次调整/转夜班 · 培训返岗 · 班组长连带（首次0.5天）·
+        正向对冲（当月化解1次差评或获2条以上达标表扬可冲抵1次轻微处分，每季度1次）· 员工手册记过直至解除。
+      </div>
+      <div class="rule-box amber">
+        <b class="t">红线与豁免：</b>月度差评>1条即触发（负责人连带+当月好评转化目标上调15条）；不可抗力（天气/市政施工/平台故障）经核实不追责，但仍须24小时回复。
+      </div>
+    </div>
+    <div class="card">
+      <h2>合规红线（全员必读）</h2>
+      <div class="rule-box red">
+        不得以返现、赠品、折扣利诱好评 ｜ 不得虚构点评、冒充客人写评、虚假登记冒领 ｜
+        只引导客人评价体验与部门服务（“欢迎分享入住体验”），不引导点名员工、不承诺奖励 ｜
+        只做合规转化：离店关怀、扫码物料、会员触达、回访后邀请评价 ｜ 差评回复只做整改承诺，不得威胁骚扰、有偿删评。
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    口径：差评=总分≤2.7 ｜ 达标表扬=五星+≥50字+≥3图+表扬部门（50元）｜ 总分≥4.5 其他好评（20元）<br>
+    季度维度目标：<span id="rDims">—</span>
+  </footer>
+</div>
+
+<script>
+// 单文件版：两酒店数据已内嵌
+var DATA_GH = {"hotelName":"天津滨海圣光皇冠假日酒店","asOf":"2026-12-14","phase":"预热期（方案 2027-01-01 启用）","official":{"total":4.65,"display":4.6,"dims":{"环境":4.68,"设施":4.56,"服务":4.64,"卫生":4.71}},"curQuarter":"2027Q1","dimOwners":{"设施":"工程部","服务":"前厅部+餐饮部","卫生":"客房部","环境":"不分配"},"quarterTargets":{"2027Q1":{"total":4.68,"deadline":"2027-03-31","dims":{"设施":4.62,"服务":4.69,"卫生":4.73}},"2027Q2":{"total":4.71,"deadline":"2027-06-30","dims":{"设施":4.66,"服务":4.74,"卫生":4.76}},"2027Q3":{"total":4.73,"deadline":"2027-09-30","dims":{"设施":4.68,"服务":4.78,"卫生":4.78}},"2027Q4":{"total":4.75,"deadline":"2027-12-31","dims":{"设施":4.7,"服务":4.82,"卫生":4.8}}},"deptMeta":{"前厅部":{"goodT":23,"dabiaoT":8,"dim":"服务","dimBase":4.64},"客房部":{"goodT":15,"dabiaoT":6,"dim":"卫生","dimBase":4.71},"餐饮部":{"goodT":10,"dabiaoT":3,"dim":"服务","dimBase":4.64},"工程部":{"goodT":2,"dabiaoT":1,"dim":"设施","dimBase":4.56}},"monthly":{"dedupGood":null,"goodRate":null,"fiveStarRate":null,"negatives":null,"unreplied":1,"withPicRate":null,"targetDedup":50,"goodRateLine":0.97,"annualT":4.75,"envBase":4.68,"totalBase":4.65},"correction":1,"rewards":{"dabiaoCnt":0,"r20Cnt":0,"quarterBonus":5000,"quarterEligible":false,"annualBonus":10000,"monthly":{"2027-01":null,"2027-02":null,"2027-03":null,"2027-04":null,"2027-05":null,"2027-06":null,"2027-07":null,"2027-08":null,"2027-09":null,"2027-10":null,"2027-11":null,"2027-12":null},"quarterly":{"2027Q1":null,"2027Q2":null,"2027Q3":null,"2027Q4":null}},"months":{"2027-01":{"dedupGood":null,"goodRate":null,"depts":{"前厅部":{"good":null,"dabiao":null},"客房部":{"good":null,"dabiao":null},"餐饮部":{"good":null,"dabiao":null},"工程部":{"good":null,"dabiao":null}}},"2027-02":{"dedupGood":null,"goodRate":null,"depts":{"前厅部":{"good":null,"dabiao":null},"客房部":{"good":null,"dabiao":null},"餐饮部":{"good":null,"dabiao":null},"工程部":{"good":null,"dabiao":null}}},"2027-03":{"dedupGood":null,"goodRate":null,"depts":{"前厅部":{"good":null,"dabiao":null},"客房部":{"good":null,"dabiao":null},"餐饮部":{"good":null,"dabiao":null},"工程部":{"good":null,"dabiao":null}}},"2027-04":{"dedupGood":null,"goodRate":null,"depts":{"前厅部":{"good":null,"dabiao":null},"客房部":{"good":null,"dabiao":null},"餐饮部":{"good":null,"dabiao":null},"工程部":{"good":null,"dabiao":null}}},"2027-05":{"dedupGood":null,"goodRate":null,"depts":{"前厅部":{"good":null,"dabiao":null},"客房部":{"good":null,"dabiao":null},"餐饮部":{"good":null,"dabiao":null},"工程部":{"good":null,"dabiao":null}}},"2027-06":{"dedupGood":null,"goodRate":null,"depts":{"前厅部":{"good":null,"dabiao":null},"客房部":{"good":null,"dabiao":null},"餐饮部":{"good":null,"dabiao":null},"工程部":{"good":null,"dabiao":null}}},"2027-07":{"dedupGood":null,"goodRate":null,"depts":{"前厅部":{"good":null,"dabiao":null},"客房部":{"good":null,"dabiao":null},"餐饮部":{"good":null,"dabiao":null},"工程部":{"good":null,"dabiao":null}}},"2027-08":{"dedupGood":null,"goodRate":null,"depts":{"前厅部":{"good":null,"dabiao":null},"客房部":{"good":null,"dabiao":null},"餐饮部":{"good":null,"dabiao":null},"工程部":{"good":null,"dabiao":null}}},"2027-09":{"dedupGood":null,"goodRate":null,"depts":{"前厅部":{"good":null,"dabiao":null},"客房部":{"good":null,"dabiao":null},"餐饮部":{"good":null,"dabiao":null},"工程部":{"good":null,"dabiao":null}}},"2027-10":{"dedupGood":null,"goodRate":null,"depts":{"前厅部":{"good":null,"dabiao":null},"客房部":{"good":null,"dabiao":null},"餐饮部":{"good":null,"dabiao":null},"工程部":{"good":null,"dabiao":null}}},"2027-11":{"dedupGood":null,"goodRate":null,"depts":{"前厅部":{"good":null,"dabiao":null},"客房部":{"good":null,"dabiao":null},"餐饮部":{"good":null,"dabiao":null},"工程部":{"good":null,"dabiao":null}}},"2027-12":{"dedupGood":null,"goodRate":null,"depts":{"前厅部":{"good":null,"dabiao":null},"客房部":{"good":null,"dabiao":null},"餐饮部":{"good":null,"dabiao":null},"工程部":{"good":null,"dabiao":null}}}},"quarters":{"2027Q1":{"official":null,"live":false,"dims":{"设施":null,"服务":null,"卫生":null},"depts":{},"negatives":[]},"2027Q2":{"official":null,"live":false,"dims":{"设施":null,"服务":null,"卫生":null},"depts":{},"negatives":[]},"2027Q3":{"official":null,"live":false,"dims":{"设施":null,"服务":null,"卫生":null},"depts":{},"negatives":[]},"2027Q4":{"official":null,"live":false,"dims":{"设施":null,"服务":null,"卫生":null},"depts":{},"negatives":[]}},"annual":{"goodShare":{"前厅部":0,"客房部":0,"餐饮部":0,"工程部":0},"amount":{"前厅部":0,"客房部":0,"餐饮部":0,"工程部":0},"negatives":[],"deductions":[]},"ledgers":{"praise":[],"conversion":[],"negative":[]},"alerts":[{"type":"未回复","date":"2026-12-03","score":5,"text":"（五星好评）点评未回复，需 24 小时内补回复","status":"待处理"}]};
+var DATA_BS = {"hotelName":"天津空港宾宿商务酒店（原空港智选假日）","asOf":"2026-12-14","phase":"预热期（方案 2027-01-01 启用）","official":{"total":4.38,"display":4.3,"dims":{"环境":4.34,"设施":4.22,"服务":4.58,"卫生":4.37}},"curQuarter":"2027Q1","dimOwners":{"设施":"工程部","服务":"前厅部+餐饮部","卫生":"客房部","环境":"不分配"},"quarterTargets":{"2027Q1":{"total":4.5,"deadline":"2027-03-31","dims":{"设施":4.37,"服务":4.65,"卫生":4.51}},"2027Q2":{"total":4.58,"deadline":"2027-06-30","dims":{"设施":4.48,"服务":4.7,"卫生":4.61}},"2027Q3":{"total":4.68,"deadline":"2027-09-30","dims":{"设施":4.6,"服务":4.76,"卫生":4.71}},"2027Q4":{"total":4.75,"deadline":"2027-12-31","dims":{"设施":4.7,"服务":4.8,"卫生":4.8}}},"deptMeta":{"前厅部":{"goodT":25,"dabiaoT":9,"dim":"服务","dimBase":4.58},"客房部":{"goodT":17,"dabiaoT":7,"dim":"卫生","dimBase":4.37},"餐饮部":{"goodT":11,"dabiaoT":3,"dim":"服务","dimBase":4.58},"工程部":{"goodT":2,"dabiaoT":1,"dim":"设施","dimBase":4.22}},"monthly":{"dedupGood":null,"goodRate":null,"fiveStarRate":null,"negatives":null,"unreplied":4,"withPicRate":null,"targetDedup":55,"goodRateLine":0.95,"annualT":4.75,"envBase":4.34,"totalBase":4.38},"correction":1,"rewards":{"dabiaoCnt":0,"r20Cnt":0,"quarterBonus":3000,"quarterEligible":false,"annualBonus":6000,"monthly":{"2027-01":null,"2027-02":null,"2027-03":null,"2027-04":null,"2027-05":null,"2027-06":null,"2027-07":null,"2027-08":null,"2027-09":null,"2027-10":null,"2027-11":null,"2027-12":null},"quarterly":{"2027Q1":null,"2027Q2":null,"2027Q3":null,"2027Q4":null}},"months":{"2027-01":{"dedupGood":null,"goodRate":null,"depts":{"前厅部":{"good":null,"dabiao":null},"客房部":{"good":null,"dabiao":null},"餐饮部":{"good":null,"dabiao":null},"工程部":{"good":null,"dabiao":null}}},"2027-02":{"dedupGood":null,"goodRate":null,"depts":{"前厅部":{"good":null,"dabiao":null},"客房部":{"good":null,"dabiao":null},"餐饮部":{"good":null,"dabiao":null},"工程部":{"good":null,"dabiao":null}}},"2027-03":{"dedupGood":null,"goodRate":null,"depts":{"前厅部":{"good":null,"dabiao":null},"客房部":{"good":null,"dabiao":null},"餐饮部":{"good":null,"dabiao":null},"工程部":{"good":null,"dabiao":null}}},"2027-04":{"dedupGood":null,"goodRate":null,"depts":{"前厅部":{"good":null,"dabiao":null},"客房部":{"good":null,"dabiao":null},"餐饮部":{"good":null,"dabiao":null},"工程部":{"good":null,"dabiao":null}}},"2027-05":{"dedupGood":null,"goodRate":null,"depts":{"前厅部":{"good":null,"dabiao":null},"客房部":{"good":null,"dabiao":null},"餐饮部":{"good":null,"dabiao":null},"工程部":{"good":null,"dabiao":null}}},"2027-06":{"dedupGood":null,"goodRate":null,"depts":{"前厅部":{"good":null,"dabiao":null},"客房部":{"good":null,"dabiao":null},"餐饮部":{"good":null,"dabiao":null},"工程部":{"good":null,"dabiao":null}}},"2027-07":{"dedupGood":null,"goodRate":null,"depts":{"前厅部":{"good":null,"dabiao":null},"客房部":{"good":null,"dabiao":null},"餐饮部":{"good":null,"dabiao":null},"工程部":{"good":null,"dabiao":null}}},"2027-08":{"dedupGood":null,"goodRate":null,"depts":{"前厅部":{"good":null,"dabiao":null},"客房部":{"good":null,"dabiao":null},"餐饮部":{"good":null,"dabiao":null},"工程部":{"good":null,"dabiao":null}}},"2027-09":{"dedupGood":null,"goodRate":null,"depts":{"前厅部":{"good":null,"dabiao":null},"客房部":{"good":null,"dabiao":null},"餐饮部":{"good":null,"dabiao":null},"工程部":{"good":null,"dabiao":null}}},"2027-10":{"dedupGood":null,"goodRate":null,"depts":{"前厅部":{"good":null,"dabiao":null},"客房部":{"good":null,"dabiao":null},"餐饮部":{"good":null,"dabiao":null},"工程部":{"good":null,"dabiao":null}}},"2027-11":{"dedupGood":null,"goodRate":null,"depts":{"前厅部":{"good":null,"dabiao":null},"客房部":{"good":null,"dabiao":null},"餐饮部":{"good":null,"dabiao":null},"工程部":{"good":null,"dabiao":null}}},"2027-12":{"dedupGood":null,"goodRate":null,"depts":{"前厅部":{"good":null,"dabiao":null},"客房部":{"good":null,"dabiao":null},"餐饮部":{"good":null,"dabiao":null},"工程部":{"good":null,"dabiao":null}}}},"quarters":{"2027Q1":{"official":null,"live":false,"dims":{"设施":null,"服务":null,"卫生":null},"depts":{},"negatives":[]},"2027Q2":{"official":null,"live":false,"dims":{"设施":null,"服务":null,"卫生":null},"depts":{},"negatives":[]},"2027Q3":{"official":null,"live":false,"dims":{"设施":null,"服务":null,"卫生":null},"depts":{},"negatives":[]},"2027Q4":{"official":null,"live":false,"dims":{"设施":null,"服务":null,"卫生":null},"depts":{},"negatives":[]}},"annual":{"goodShare":{"前厅部":0,"客房部":0,"餐饮部":0,"工程部":0},"amount":{"前厅部":0,"客房部":0,"餐饮部":0,"工程部":0},"negatives":[],"deductions":[]},"ledgers":{"praise":[],"conversion":[],"negative":[]},"alerts":[{"type":"未回复","date":"2026-12-14","score":null,"text":"官方计数有 4 条点评未回复，需立即清零（回复率 99.6%）","status":"待处理"}]};
+function switchHotel(key) {
+  try { localStorage.setItem('hotel', key); } catch (e) {}
+  var clean = location.href.split('?')[0].split('#')[0];
+  location.replace(clean + '?hotel=' + key);
+}
+(function () {
+  var h = null;
+  try { h = localStorage.getItem('hotel'); } catch (e) { h = null; }
+  if (h !== 'gh' && h !== 'bs') {
+    h = new URLSearchParams(location.search).get('hotel');
+    if (h !== 'gh' && h !== 'bs') h = 'gh';
+  }
+  try { localStorage.setItem('hotel', h); } catch (e) {}
+  window.DATA = (h === 'bs') ? DATA_BS : DATA_GH;
+})();
+</script>
+<script>
+(function () {
+  if (typeof window.DATA === 'undefined') {
+    document.body.innerHTML = '<div style="padding:40px;text-align:center;font-family:Microsoft YaHei;color:#C0392B">数据文件加载失败：请确认本页面（网评运营看板.html）与 dashboard_data.js、dashboard_data_binsu.js 在同一个文件夹内，然后重新打开本页面。</div>';
+    return;
+  }
+  const D = window.DATA;
+  const $ = id => document.getElementById(String(id).replace('#', ''));
+  const fmt = v => (v === null || v === undefined) ? "—" : v;
+  const pct = (a, b) => b > 0 ? Math.min(100, a / b * 100) : 0;
+  const bar = (p, color) => '<div class="bar"><div style="width:' + p.toFixed(1) + '%;background:' + color + '"></div></div>';
+  const tbl = (heads, rows, leftCols) => {
+    let h = '<table class="tight"><tr>' + heads.map(x => '<th>' + x + '</th>').join('') + '</tr>';
+    h += rows.map(r => '<tr>' + r.map((c, i) => {
+      const cls = leftCols && leftCols.includes(i) ? ' class="l"' : '';
+      return '<td' + cls + '>' + (c === null || c === undefined ? '—' : c) + '</td>';
+    }).join('') + '</tr>').join('');
+    return h + '</table>';
+  };
+  // 季度/月份阶段判定
+  const QS = ["2027Q1", "2027Q2", "2027Q3", "2027Q4"];
+  const Q_START = { "2027Q1": "2027-01-01", "2027Q2": "2027-04-01", "2027Q3": "2027-07-01", "2027Q4": "2027-10-01" };
+  const Q_END = { "2027Q1": "2027-03-31", "2027Q2": "2027-06-30", "2027Q3": "2027-09-30", "2027Q4": "2027-12-31" };
+  const todayKey = () => {
+    const d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+  };
+  const qPhase = q => {
+    const t = todayKey();
+    if (t > Q_END[q]) return 'ended';
+    if (t >= Q_START[q]) return 'live';
+    return 'future';
+  };
+  const mPhase = m => {
+    const t = todayKey();
+    if (t > m) return 'ended';
+    if (t === m) return 'live';
+    return 'future';
+  };
+
+  // ---------- 公共 ----------
+  $("#asOf").textContent = D.asOf;
+  $("#phase").textContent = D.phase;
+  $("#hotelName").textContent = (D.hotelName || "网评运营看板") + " · 网评运营看板";
+  var curHotel = localStorage.getItem('hotel') || 'gh';
+  var swBtn = document.getElementById('sw-' + curHotel);
+  if (swBtn) swBtn.classList.add('on');
+  const mo = D.monthly || {};
+  const tDedup = mo.targetDedup || 50;
+  const gLine = mo.goodRateLine || 0.97;
+  const aT = mo.annualT || 4.75;
+  const qB = D.rewards.quarterBonus || 5000;
+  const aB = D.rewards.annualBonus || 10000;
+  const T = D.official.total;
+  const qName = D.curQuarter;
+  const qMeta = D.quarterTargets[qName];
+
+  // ---------- 总览 ----------
+  $("#qT1").textContent = qMeta.total; $("#qT2").textContent = qMeta.total;
+  $("#qT3").textContent = qMeta.total; $("#qDeadline").textContent = qMeta.deadline;
+  $("#totalScore").textContent = T.toFixed(2);
+  $("#disp").textContent = D.official.display;
+  const okQ = T > qMeta.total;
+  $("#chipQuarter").innerHTML = okQ
+    ? '<span class="chip c-ok">✓ 官方分已严格大于当季目标（满足季度奖发放条件）</span>'
+    : '<span class="chip c-warn">未达成：官方分须严格大于 ' + qMeta.total + '</span>';
+  const tBase = mo.totalBase || (qMeta.total - 0.05);
+  const bEl = $("#quarterBar");
+  bEl.style.width = pct(T - tBase, qMeta.total - tBase) + "%";
+  bEl.style.background = okQ ? "#2E7D32" : "#1F6FC5";
+  $("#tBaseLbl").textContent = tBase;
+  const qs = Object.keys(D.quarterTargets);
+  $("#steps").innerHTML = qs.map(q => {
+    const t = D.quarterTargets[q].total, cur = q === qName;
+    const done = T > t;
+    return '<div class="step ' + (done ? "done" : (cur ? "cur" : "")) + '"><div class="dot">' + (done ? "✓" : q.slice(-2)) + '</div>' +
+      '<div class="tgt">' + t + '</div><div class="lbl">' + q.slice(-2) + "（" + D.quarterTargets[q].deadline.slice(5) + "）" + '</div></div>';
+  }).join("");
+
+  // 季度达成总览（Q1-Q4 红绿灯）
+  $("#qAch").innerHTML = QS.map(q => {
+    const qd = D.quarters[q] || {};
+    const ph = qPhase(q);
+    const tgt = D.quarterTargets[q].total;
+    let cls = 'n', v = '—', note = '未开始';
+    if (ph === 'ended') {
+      const o = qd.official;
+      if (o === null || o === undefined) { cls = 'n'; v = '—'; note = '无数据'; }
+      else { cls = o >= tgt ? 'g' : 'r'; v = o.toFixed(2); note = o >= tgt ? '✓ 达标' : '✗ 未达标'; }
+    } else if (ph === 'live') { cls = 'b'; v = T.toFixed(2); note = '进行中'; }
+    return '<div class="qcell ' + cls + '"><div class="t">' + q.slice(-2) + ' · 目标 ' + tgt + '</div>' +
+      '<div class="v">季末分 ' + v + '</div><div class="v">' + note + '</div></div>';
+  }).join("");
+
+  // 四维分 · 季度视图
+  const dimState = (q, k) => {
+    const qd = D.quarters[q] || {};
+    const ph = qPhase(q);
+    const tgt = (D.quarterTargets[q].dims || {})[k];
+    if (tgt === undefined) return { cls: 'n', t: '—', v: '—' };
+    if (ph === 'ended') {
+      const o = qd.dims && qd.dims[k];
+      if (o === null || o === undefined) return { cls: 'n', t: tgt, v: '—' };
+      return { cls: o >= tgt ? 'g' : 'r', t: tgt, v: o.toFixed(2) };
+    }
+    if (ph === 'live') { const o = D.official.dims[k]; return { cls: 'b', t: tgt, v: o.toFixed(2) }; }
+    return { cls: 'n', t: tgt, v: '—' };
+  };
+  $("#dimQuarterTable").innerHTML = (() => {
+    const rows = [['维度', '责任'].concat(QS.map(q => q.slice(-2)))];
+    Object.keys(D.dimOwners).forEach(k => {
+      const row = [k, D.dimOwners[k]];
+      QS.forEach(q => {
+        const s = dimState(q, k);
+        row.push('<div class="qcell ' + s.cls + '" style="border:0;padding:3px 2px"><div class="t">' + s.t + '</div><div class="v">' + s.v + '</div></div>');
+      });
+      rows.push(row);
+    });
+    return tbl(rows[0], rows.slice(1), [0, 1]);
+  })();
+
+  // 部门月度任务完成率（12 个月）
+  $("#deptMonthly").innerHTML = (() => {
+    const rows = [['部门'].concat(Array.from({ length: 12 }, (_, i) => (i + 1) + '月'))];
+    Object.keys(D.deptMeta).forEach(k => {
+      const mt = D.deptMeta[k];
+      const row = [k];
+      for (let i = 1; i <= 12; i++) {
+        const mk = '2027-' + String(i).padStart(2, '0');
+        const md = (D.months && D.months[mk]) || {};
+        const dd = md.depts ? md.depts[k] : null;
+        const ph = mPhase(mk);
+        let cls = 'n', txt = '—';
+        if (ph === 'ended') {
+          if (dd && dd.good !== null && dd.good !== undefined) {
+            const ok = dd.good >= mt.goodT && dd.dabiao >= mt.dabiaoT;
+            cls = ok ? 'g' : 'r';
+            txt = dd.good + '/' + dd.dabiao;
+          }
+        } else if (ph === 'live') {
+          cls = 'b';
+          txt = (dd && dd.good !== null && dd.good !== undefined) ? (dd.good + '/' + dd.dabiao) : '—';
+        }
+        row.push('<div class="qcell ' + cls + '" style="border:0;padding:3px 2px"><div class="t">' + txt + '</div><div class="v">目标 ' + mt.goodT + '/' + mt.dabiaoT + '</div></div>');
+      }
+      rows.push(row);
+    });
+    return tbl(rows[0], rows.slice(1), [0]);
+  })();
+
+  const kpi = [
+    ["全店当月去重好评 ≥" + tDedup + " 条", mo.dedupGood, "≥" + tDedup + " 条", mo.dedupGood !== null && mo.dedupGood >= tDedup],
+    ["好评率 ≥" + Math.round(gLine * 100) + "%", mo.goodRate === null ? null : (mo.goodRate * 100).toFixed(1) + "%", Math.round(gLine * 100) + "%", mo.goodRate !== null && mo.goodRate >= gLine],
+    ["5 星占比 ≥85%", mo.fiveStarRate === null ? null : (mo.fiveStarRate * 100).toFixed(1) + "%", "85%", mo.fiveStarRate !== null && mo.fiveStarRate >= 0.85],
+    ["差评 ≤1 条（红线）", mo.negatives, "≤1 条", mo.negatives !== null && mo.negatives <= 1],
+    ["24 小时回复率 100%", mo.unreplied === null ? null : "未回复 " + mo.unreplied + " 条", "0 条", mo.unreplied !== null && mo.unreplied === 0],
+    ["带图好评占比 ≥30%", mo.withPicRate === null ? null : (mo.withPicRate * 100).toFixed(1) + "%", "30%", mo.withPicRate !== null && mo.withPicRate >= 0.30],
+    ["全店去重校正系数", D.correction, "=1 不打折", D.correction >= 1]
+  ];
+  $("#kpis").innerHTML = kpi.map(([name, v, tgt, ok]) =>
+    '<div class="kpi"><span>' + name + '</span><span>' + (v === null ? "—" : v) + ' / ' + tgt + ' ' +
+    (v === null ? '<b class="muted">—</b>' : ok ? '<b style="color:#2E7D32">✓ 达标</b>' : '<b style="color:#C0392B">✗ 未达标</b>') + '</span></div>').join("");
+
+  // 当前四维（实时）
+  $("#dimsNow").innerHTML = Object.keys(D.dimOwners).map(k => {
+    const v = D.official.dims[k];
+    const tgt = (D.quarterTargets["2027Q1"].dims || {})[k];
+    const ok = tgt === undefined ? null : v >= tgt;
+    return '<div class="dim ' + (tgt === undefined ? "" : (ok ? "ok" : "bad")) + '"><div class="name">' + k + '</div>' +
+      '<div class="val">' + v.toFixed(2) + '</div><div class="tgt">Q1目标：' + (tgt === undefined ? "不设（分母参照）" : tgt) + '</div>' +
+      '<div class="tgt">' + D.dimOwners[k] + '</div>' +
+      (tgt === undefined ? "" : '<div class="tgt" style="font-weight:700;color:' + (ok ? "#2E7D32" : "#C0392B") + '">' + (ok ? "✓ 已达标" : "✗ 未达标") + '</div>') + '</div>';
+  }).join("");
+
+  // 部门当前月度进度（2027 启用后实时显示；预热期提示）
+  const in2027 = todayKey() >= "2027-01-01";
+  if (in2027) {
+    $("#deptNow").innerHTML = Object.keys(D.deptMeta).map(k => {
+      const m = D.deptMeta[k];
+      const good = D.monthly && D.monthly.deptGood ? (D.monthly.deptGood[k] || 0) : 0;
+      const dab = D.monthly && D.monthly.deptDabiao ? (D.monthly.deptDabiao[k] || 0) : 0;
+      return '<div class="dept-row"><div class="dept-head"><b>' + k + '（' + m.dim + '维）</b><span>本月好评 ' + good + '/' + m.goodT +
+        ' ｜ 达标表扬 ' + dab + '/' + m.dabiaoT + '</span></div>' +
+        bar(pct(good, m.goodT), "#1F6FC5") + '<div class="bar" style="margin-top:-4px">' +
+        '<div style="width:' + pct(dab, m.dabiaoT).toFixed(1) + '%;background:#2E7D32"></div></div></div>';
+    }).join("");
+  } else {
+    $("#deptNow").innerHTML = '<div class="muted">当前为预热期：任务自 2027 年 1 月起逐月滚动显示（月完成=绿、未完成=红、当月=蓝）。下表为全年 12 个月任务视图。</div>';
+  }
+
+  // 月度奖励：本月实时预估
+  $("#rMonthNow").textContent = "本月预估 " + (D.rewards.dabiaoCnt * 50 + D.rewards.r20Cnt * 20) + " 元";
+  $("#rMonthly12").innerHTML = Array.from({ length: 12 }, (_, i) => {
+    const mk = '2027-' + String(i + 1).padStart(2, '0');
+    const ph = mPhase(mk);
+    const md = (D.months && D.months[mk]) || {};
+    const amt = D.rewards.monthly ? D.rewards.monthly[mk] : null;
+    let cls = 'n', v = '—';
+    if (ph === 'ended') {
+      if (md.dedupGood !== null && md.dedupGood !== undefined) {
+        cls = md.dedupGood >= tDedup ? 'g' : 'r';
+        v = amt !== null && amt !== undefined ? '¥' + amt : '—';
+      }
+    } else if (ph === 'live') {
+      cls = 'b';
+      v = amt !== null && amt !== undefined ? '¥' + amt : '—';
+    }
+    return '<div class="mcell ' + cls + '">' + (i + 1) + '月<div style="font-weight:700">' + v + '</div></div>';
+  }).join("");
+
+  $("#rQuarterly4").innerHTML = QS.map(q => {
+    const qd = D.quarters[q] || {};
+    const ph = qPhase(q);
+    const tgt = D.quarterTargets[q].total;
+    let cls = 'n', v = '—', note = '未开始';
+    if (ph === 'ended') {
+      const o = qd.official;
+      if (o !== null && o !== undefined) {
+        const ok = o > tgt;
+        cls = ok ? 'g' : 'r';
+        v = ok ? '¥' + qB : '未发';
+        note = o.toFixed(2) + (ok ? ' > ' : ' ≤ ') + tgt;
+      } else { note = '无数据'; }
+    } else if (ph === 'live') {
+      cls = 'b'; v = '待定'; note = '进行中 ' + T.toFixed(2);
+    }
+    return '<div class="qcell ' + cls + '"><div class="t">' + q.slice(-2) + '</div><div class="v">' + v + '</div><div class="v">' + note + '</div></div>';
+  }).join("");
+
+  $("#rQuarterS").textContent = "当前 " + T.toFixed(2) + " ｜ 目标 " + qMeta.total + "（须严格大于；计分卡≥80 的部门按好评占比分配）";
+  $("#rQB1").textContent = qB; $("#rQB2").textContent = qB; $("#rQB3").textContent = qB;
+  $("#rAB1").textContent = aB; $("#rAB2").textContent = aB; $("#rAB3").textContent = aB;
+  $("#rAB4").textContent = aB; $("#rAB5").textContent = aB;
+  const aS = D.annual.goodShare || {};
+  const aTot = Object.values(aS).reduce((a, b) => a + b, 0);
+  $("#rAnnual").textContent = aTot > 0
+    ? "已累计好评 " + aTot + " 条：" + Object.keys(aS).map(k => k + " " + aS[k]).join(" · ")
+    : "年度好评累计待 2027 年 1 月启动";
+
+  const alerts = D.alerts || [];
+  $("#alerts").innerHTML = alerts.length === 0
+    ? '<div style="color:#2E7D32;font-size:14px;padding:6px 0">✓ 当前无差评、无未回复点评</div>'
+    : alerts.map(a => '<div class="alert ' + a.type + '"><span class="tag">' + a.type + '</span><span>' + a.date +
+        " ｜ " + a.score + " 分 ｜ " + a.text + '</span><span style="margin-left:auto;white-space:nowrap;font-weight:600">' + a.status + '</span></div>').join("");
+
+  // ---------- 季度 ----------
+  let selQ = qName;
+  $("#qBtns").innerHTML = qs.map(q => '<button class="qbtn' + (q === selQ ? " on" : "") + '" data-q="' + q + '">' + q.slice(-2) + '</button>').join("");
+
+  function renderQuarter(q) {
+    const qd = D.quarterTargets[q];
+    const qrec = D.quarters[q] || { depts: {}, negatives: [] };
+    const qNo = q.slice(-2);
+    $("#qNowLabel").textContent = "当前查看：2027 年 " + qNo + "（" + qd.deadline.replace("2027-", "") + " 截止）";
+    $("#qDimTitle").textContent = "2027 年 " + qNo + " 维度目标（总分目标 " + qd.total + "，环境按 4.68 冻结）";
+    $("#qNote").textContent = "维度责任：设施→工程 · 服务→前厅+餐饮 · 卫生→客房 ｜ 季度奖发放前提：官方真实分严格大于 " + qd.total;
+    // 维度目标表
+    const dimRows = [["维度", "上季末 → 本季目标", "责任部门", "当前官方分", "状态"]];
+    const prevQ = qs[qs.indexOf(q) - 1];
+    const baseQ1 = {};
+    Object.keys(D.deptMeta).forEach(k => {
+      const m = D.deptMeta[k];
+      if (!(m.dim in baseQ1)) baseQ1[m.dim] = m.dimBase;
+    });
+    const base = prevQ ? D.quarterTargets[prevQ].dims : baseQ1;
+    Object.keys(qd.dims).forEach(k => {
+      const tgt = qd.dims[k], b = base[k], v = D.official.dims[k];
+      const ok = v >= tgt;
+      dimRows.push([k, b + " → " + tgt, D.dimOwners[k], v.toFixed(2),
+        ok ? '<b style="color:#2E7D32">✓ 达标</b>' : '<b style="color:#C0392B">✗ 未达标</b>']);
+    });
+    dimRows.push(["总分(四维均值)", "—", "—", T.toFixed(2), T > qd.total ? '<b style="color:#2E7D32">✓ >' + qd.total + '</b>' : '<b style="color:#C0392B">✗ ≤' + qd.total + '</b>']);
+    $("#qDimTable").innerHTML = tbl(dimRows[0], dimRows.slice(1), [0]) +
+      '<p class="muted" style="margin-top:8px">说明：Q1 起点为 2026-12-14 官方实际值；Q2 起各季起点为上一季度目标值，本季目标为当季维度分目标。</p>';
+
+    // 计分卡
+    const scRows = [["部门", "好评(实际/任务)", "达标表扬(实际/任务)", "好评任务分", "差评数", "差评控制分", "维度分(当前/上季末→本季)", "维度目标分", "总分", "资格"]];
+    let eligibleCount = 0, goodTotal = 0;
+    Object.keys(D.deptMeta).forEach(k => {
+      const m = D.deptMeta[k], d = qrec.depts[k] || {};
+      const goodA = d.goodA || 0, dabA = d.dabiaoA || 0, negs = d.negs || 0;
+      const taskScore = d.taskScore !== undefined ? d.taskScore : Math.round(Math.min(40, (30 * (m.dabiaoT ? dabA / m.dabiaoT : 0) + 10 * (m.goodT ? goodA / m.goodT : 0)) * (D.correction || 1)) * 10) / 10;
+      const negScore = d.negScore !== undefined ? d.negScore : (negs === 0 ? 40 : negs === 1 ? 20 : 0);
+      const tgt = qd.dims[m.dim], b = m.dimBase, va = d.dimA !== undefined && d.dimA !== null ? d.dimA : (q === qName ? D.official.dims[m.dim] : null);
+      const dimScore = d.dimScore !== undefined ? d.dimScore :
+        (va === null || tgt === undefined ? 0 : va >= tgt ? 20 : Math.max(0, Math.min(20, 20 * (va - b) / (tgt - b))));
+      const total = taskScore + negScore + dimScore;
+      const elig = total >= 80;
+      if (elig) eligibleCount++;
+      goodTotal += goodA;
+      scRows.push([k, goodA + " / " + m.goodT, dabA + " / " + m.dabiaoT, taskScore.toFixed(1), negs, negScore,
+        (va === null ? "—" : va.toFixed(2)) + "（" + b + "→" + tgt + "）", Math.round(dimScore * 10) / 10, Math.round(total * 10) / 10,
+        elig ? '<b style="color:#2E7D32">有资格</b>' : '<b style="color:#C0392B">无资格</b>']);
+    });
+    $("#qScorecard").innerHTML = tbl(scRows[0], scRows.slice(1), [0]);
+
+    // 分配表（按该季好评占比，资格≥80）
+    const alRows = [["部门", "当季好评数", "占比", "分配额(元)", "资格"]];
+    const eligibleGood = Object.keys(D.deptMeta).reduce((s, k) => {
+      const d = qrec.depts[k] || {}; const total = ((d.taskScore !== undefined ? d.taskScore : 0) + (d.negScore !== undefined ? d.negScore : 40) + (d.dimScore !== undefined ? d.dimScore : 0));
+      return s + (total >= 80 ? (d.goodA || 0) : 0);
+    }, 0);
+    Object.keys(D.deptMeta).forEach(k => {
+      const d = qrec.depts[k] || {}, goodA = d.goodA || 0;
+      const total = ((d.taskScore !== undefined ? d.taskScore : 0) + (d.negScore !== undefined ? d.negScore : 40) + (d.dimScore !== undefined ? d.dimScore : 0));
+      const elig = total >= 80;
+      const share = eligibleGood > 0 ? goodA / eligibleGood : 0;
+      alRows.push([k, goodA, (share * 100).toFixed(1) + "%", elig && eligibleGood > 0 ? Math.round(qB * share) : "0",
+        elig ? '<b style="color:#2E7D32">有资格</b>' : '<b style="color:#C0392B">无资格</b>']);
+    });
+    $("#qAlloc").innerHTML = tbl(alRows[0], alRows.slice(1), [0]);
+
+    // 该季差评
+    const negsList = qrec.negatives || [];
+    $("#qNegs").innerHTML = negsList.length === 0
+      ? '<div class="muted" style="padding:6px 0">该季度暂无差评记录</div>'
+      : tbl(["日期", "总分", "内容", "主责人", "处理状态"], negsList.map(n => [n.date, n.score, n.text, n.main || "—", n.status || "—"]), [2]);
+  }
+  renderQuarter(selQ);
+  $("#qBtns").addEventListener("click", e => {
+    const b = e.target.closest(".qbtn");
+    if (!b) return;
+    selQ = b.dataset.q;
+    document.querySelectorAll(".qbtn").forEach(x => x.classList.toggle("on", x.dataset.q === selQ));
+    renderQuarter(selQ);
+  });
+
+  // ---------- 年累计 ----------
+  $("#aTotal").textContent = T.toFixed(2);
+  $("#aT2").textContent = aT;
+  $("#chipAnnual").innerHTML = T > aT
+    ? '<span class="chip c-ok">✓ 官方分已 >' + aT + '（满足年度奖发放条件）</span>'
+    : '<span class="chip c-warn">未达成：须严格大于 ' + aT + '</span>';
+  const aRows = [["部门", "年度好评数", "占比", "分配额(元)"]];
+  const aAmt = D.annual.amount || {}, aSh = D.annual.goodShare || {};
+  Object.keys(D.deptMeta).forEach(k => {
+    const g = aSh[k] || 0;
+    aRows.push([k, g, aTot > 0 ? (g / aTot * 100).toFixed(1) + "%" : "—", aAmt[k] || 0]);
+  });
+  aRows.push(["合计", aTot, "100%", aB]);
+  $("#aAlloc").innerHTML = tbl(aRows[0], aRows.slice(1), [0]);
+  const aN = D.annual.negatives || [];
+  $("#aNegs").innerHTML = aN.length === 0
+    ? '<div class="muted" style="padding:6px 0">年度暂无差评记录</div>'
+    : tbl(["日期", "总分", "内容", "处理"], aN.map(n => [n.date, n.score, n.text, n.status || "—"]), [2]);
+  const dd = D.annual.deductions || [];
+  $("#aDeduct").innerHTML = dd.length === 0
+    ? '<div class="muted" style="padding:6px 0">暂无扣假/扣款记录</div>'
+    : tbl(["姓名", "身份", "部门", "扣假累计(天)", "折算小时", "扣款累计(元)"],
+        dd.map(d => [d.name, d.type, d.dept, d.days, d.hours, d.money]), [0]);
+
+  // ---------- 明细台账 ----------
+  const L = D.ledgers || { praise: [], conversion: [], negative: [] };
+  const lp = L.praise || [];
+  $("#lgPraise").innerHTML = lp.length === 0 ? '<div class="muted" style="padding:6px 0">暂无记录</div>'
+    : tbl(["日期", "总分", "内容摘要", "部门", "档位", "多部门数", "实发(元)", "匹配登记人"],
+        lp.map(r => [r.date, r.score, r.content, r.dept, r.tier, r.multi, r.amount, r.matched || "未匹配"]), [2]);
+  const lc = L.conversion || [];
+  $("#lgConv").innerHTML = lc.length === 0 ? '<div class="muted" style="padding:6px 0">暂无登记</div>'
+    : tbl(["登记时间", "员工", "部门", "房号/订单", "服务亮点", "匹配结果", "金额(元)"],
+        lc.map(r => [r.time, r.name, r.dept, r.room, r.note, r.matched, r.amount]), [4]);
+  const ln = L.negative || [];
+  $("#lgNeg").innerHTML = ln.length === 0 ? '<div class="muted" style="padding:6px 0">暂无差评记录</div>'
+    : tbl(["日期", "总分", "内容", "部门", "主责人", "涉及人员", "负责人承担", "24h回复", "扣假(天)", "扣款(元)", "申诉"],
+        ln.map(r => [r.date, r.score, r.content, r.dept, r.main, r.involved, r.mgr, r.replied, r.days, r.money, r.appeal]), [2]);
+  const ld = L.deductions || dd;
+  $("#lgDeduct").innerHTML = ld.length === 0 ? '<div class="muted" style="padding:6px 0">暂无扣假/扣款记录</div>'
+    : tbl(["姓名", "身份", "部门", "日期", "事由", "扣假(天)", "小时", "扣款(元)", "年度累计(天)"],
+        ld.map(r => [r.name, r.type, r.dept, r.date, r.reason, r.days, r.hours, r.money, r.cum]), [4]);
+
+  // ---------- 规则页/页脚动态参数 ----------
+  $("#rGl").textContent = Math.round(gLine * 100);
+  $("#rAt2").textContent = aT;
+  $("#rDedup1").textContent = tDedup;
+  $("#rDedup2").textContent = tDedup;
+  $("#rTasks").textContent = Object.keys(D.deptMeta).map(k => {
+    const m = D.deptMeta[k];
+    return k + " " + m.goodT + "/" + m.dabiaoT;
+  }).join(" · ");
+  $("#rDims").textContent = Object.keys(D.quarterTargets["2027Q1"].dims).map(k =>
+    k + " " + [1, 2, 3, 4].map(q => D.quarterTargets["2027Q" + q].dims[k]).join("/")
+  ).join(" ｜ ");
+
+  // ---------- 页签切换 ----------
+  const tabs = ["overview", "quarter", "annual", "ledger", "rules"];
+  document.querySelectorAll("nav button").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll("nav button").forEach(x => x.classList.remove("on"));
+    b.classList.add("on");
+    tabs.forEach(t => $("#tab-" + t).classList.toggle("hidden", t !== b.dataset.tab));
+  }));
+})();
+</script>
+</body>
+</html>
